@@ -1,10 +1,35 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+body {
+  background-color: #ffffff;
 }
 
-body {
+ul {
+  list-style-type: none;
   margin: 0;
-  font-family: system-ui, sans-serif;
+  padding-left: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+address {
+  font-style: normal;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
 }
