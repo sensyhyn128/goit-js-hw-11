@@ -39,6 +39,8 @@ function formHandler(event) {
       iziToast.error({
         title: 'Error',
         message: 'Something went wrong, try again :(',
+        position: 'topRigth',
+        timeout: '5000ms',
       });
     })
     .finally(() => {

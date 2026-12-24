@@ -23,7 +23,7 @@ export function createGallery(images) {
       }) => {
         return `
 <li class="gallery-item">
-  <a class="glightbox" data-description="${tags}" href="${largeImageURL} ">
+  <a class="glightbox" data-description="${tags}" href="${largeImageURL}">
     <img src="${webformatURL}" alt="${tags}" />
   </a>
 
