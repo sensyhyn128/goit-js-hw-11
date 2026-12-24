@@ -12,7 +12,7 @@ export function getImagesByQuery(query) {
         safesearch: true,
       },
     })
-    .then(respanse => {
-      return respanse.data;
+    .then(response => {
+      return response.data;
     });
 }

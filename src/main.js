@@ -4,18 +4,25 @@
 import iziToast from 'izitoast';
 import 'izitoast/dist/css/iziToast.min.css';
 import { getImagesByQuery } from './js/pixabay-api';
+import {
+  createGallery,
+  clearGallery,
+  showLoader,
+  hideLoader,
+} from './js/render-functions.js';
 
 const form = document.querySelector('.form');
-form.addEventListener('submit', formHundler);
+form.addEventListener('submit', formHandler);
 
-function formHundler(event) {
+function formHandler(event) {
   event.preventDefault();
   const formData = new FormData(event.currentTarget);
   const value = formData.get('search-text').trim();
   if (value === '') {
     return;
   }
-
+  clearGallery();
+  showLoader();
   getImagesByQuery(value)
     .then(({ hits }) => {
       if (hits.length === 0) {
@@ -26,9 +33,15 @@ function formHundler(event) {
         });
         return;
       }
-      // виклик функції Render
+      createGallery(hits);
     })
     .catch(() => {
-      console.log('Something went wrong, try again :(');
+      iziToast.error({
+        title: 'Error',
+        message: 'Something went wrong, try again :(',
+      });
+    })
+    .finally(() => {
+      hideLoader();
     });
 }
