@@ -18,7 +18,7 @@ export function createGallery(images) {
       }) => {
         return `
 <li class="gallery-item">
-  <a class="glightbox" href="${largeImageURL}">
+  <a class="glightbox" data-description="${tags}" href="${largeImageURL} ">
     <img src="${webformatURL}" alt="${tags}" />
   </a>
 
@@ -33,8 +33,8 @@ export function createGallery(images) {
       }
     )
     .join('');
-    gallery.insertAdjacentHTML('beforeend', markup);
-    lightbox.reload();
+  gallery.insertAdjacentHTML('beforeend', markup);
+  lightbox.reload();
 }
 
 const lightbox = GLightbox({
