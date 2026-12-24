@@ -4,6 +4,11 @@ import 'glightbox/dist/css/glightbox.min.css';
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
 
+const lightbox = GLightbox({
+  selector: '.glightbox',
+  loop: true,
+});
+
 export function createGallery(images) {
   const markup = images
     .map(
@@ -36,10 +41,6 @@ export function createGallery(images) {
   gallery.insertAdjacentHTML('beforeend', markup);
   lightbox.reload();
 }
-
-const lightbox = GLightbox({
-  selector: '.glightbox',
-});
 
 export function clearGallery() {
   gallery.innerHTML = '';
